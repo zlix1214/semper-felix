@@ -71,14 +71,14 @@ export const site = {
       },
     ],
 
-    // The page's ending, in Felix's own words. The last line is set larger.
+    // The page's ending, in Felix's own words.
     closing: {
       paragraphs: [
         "痛苦，並快樂著。",
         "我覺得成長就是這樣。會遇到很多挫折和困難，我不想騙自己那個過程很輕鬆，它甚至是痛苦的。",
         "但我知道自己在對的方向前進，也會好好看看我所擁有的人事物，那我便是快樂的。",
+        "痛苦依然在，快樂也在。我的人生就是這樣，穩穩地前進。",
       ],
-      last: "痛苦依然在，快樂也在。我的人生就是這樣，穩穩地前進。",
       name: "Semper Felix 是拉丁文的「永遠幸福」。Felix 是我的名字，也有「幸運」的意思。",
     },
   },

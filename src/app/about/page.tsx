@@ -121,9 +121,6 @@ export default async function AboutPage() {
               {a.closing.paragraphs.map((text) => (
                 <p key={text}>{text}</p>
               ))}
-              <p className="pt-4 text-2xl leading-relaxed font-bold text-paper sm:text-3xl sm:leading-relaxed">
-                {a.closing.last}
-              </p>
             </div>
             <p className="mt-16 max-w-2xl text-sm leading-relaxed text-mute">{a.closing.name}</p>
           </section>
