@@ -40,9 +40,8 @@ export const site = {
 
     // The loud green page. Lines are broken by hand; phones get shorter ones.
     quote: {
-      wide: ["I WRITE IT DOWN", "OR I FORGET IT."],
-      narrow: ["I WRITE", "IT DOWN", "OR I", "FORGET IT."],
-      small: "寫下來，不然我會忘記。",
+      wide: ["NOT EASY.", "STILL GOING."],
+      narrow: ["NOT", "EASY.", "STILL", "GOING."],
     },
 
     // `body` can be left empty.

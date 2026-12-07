@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { formatDate } from "@/lib/format";
 import type { PostMeta, Work } from "@/lib/types";
 import { Photo } from "./Photo";
+import { Prose } from "./Prose";
 
 type Key = "about" | "write" | "work";
 
@@ -465,7 +466,9 @@ function AboutPanel({
       </div>
       <div className="flex flex-col gap-6">
         <Reveal entered={entered} i={2}>
-          <p className="text-xl leading-relaxed text-paper sm:text-2xl sm:leading-relaxed">{about.short}</p>
+          <p className="text-xl leading-relaxed text-paper sm:text-2xl sm:leading-relaxed">
+            <Prose text={about.short} />
+          </p>
         </Reveal>
         <Reveal entered={entered} i={3}>
           <p className="font-mono text-xs text-acid sm:text-sm">{about.facts.join("  ·  ")}</p>

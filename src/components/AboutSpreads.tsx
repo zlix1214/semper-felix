@@ -56,10 +56,9 @@ export function QuoteSpread() {
       style={{ clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 9vw), 50% 100%, 0 calc(100% - 9vw))" }}
     >
       <div aria-hidden="true" className="absolute inset-0 opacity-15" style={{ backgroundImage: GRAIN }} />
-      <blockquote className="relative flex min-h-dvh flex-col justify-between gap-8 px-5 pt-10 pb-[calc(9vw+2rem)] sm:px-10 sm:pt-12">
-        <Lines lines={a.quote.wide} em={4.56} className="portrait:hidden" />
-        <Lines lines={a.quote.narrow} em={2.9} className="landscape:hidden" />
-        <p className="text-xl font-bold sm:text-2xl">{a.quote.small}</p>
+      <blockquote className="relative flex min-h-dvh flex-col justify-center gap-8 px-5 pt-10 pb-[calc(9vw+2rem)] sm:px-10 sm:pt-12">
+        <Lines lines={a.quote.wide} em={3.3} className="portrait:hidden" />
+        <Lines lines={a.quote.narrow} em={1.95} className="landscape:hidden" />
       </blockquote>
     </section>
   );

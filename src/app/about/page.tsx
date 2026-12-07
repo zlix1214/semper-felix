@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { NameTitle, QuoteSpread } from "@/components/AboutSpreads";
-import { Glyph } from "@/components/Glyph";
+import { Prose } from "@/components/Prose";
 import { Photo } from "@/components/Photo";
 import { Label, Shell } from "@/components/Shell";
-import { getAllPosts, getRecentGlyphs } from "@/lib/posts";
+import { getAllPosts } from "@/lib/posts";
 import { site } from "@/lib/site";
 import { getAllWorks } from "@/lib/work";
 
@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "About" };
 const a = site.about;
 
 export default async function AboutPage() {
-  const [posts, works, glyphs] = await Promise.all([getAllPosts(), getAllWorks(), getRecentGlyphs(12)]);
+  const [posts, works] = await Promise.all([getAllPosts(), getAllWorks()]);
   // Counted from Notion, so this part of the page keeps itself up to date.
   const soFar = [
     { n: posts.length, label: "notes", href: "/writing" },
@@ -34,7 +34,9 @@ export default async function AboutPage() {
             <p className="mt-4 font-mono text-xs text-acid sm:text-sm">{a.facts.join("  ·  ")}</p>
             <div className="mt-10 space-y-6 text-lg leading-loose text-soft sm:text-xl sm:leading-loose">
               {a.intro.map((p) => (
-                <p key={p}>{p}</p>
+                <p key={p}>
+                  <Prose text={p} />
+                </p>
               ))}
             </div>
             <p className="mt-10 font-mono text-xs leading-relaxed text-mute sm:text-sm">{a.tools.join(" · ")}</p>
@@ -44,25 +46,6 @@ export default async function AboutPage() {
         <QuoteSpread />
 
         <div className="space-y-32 px-5 pt-24 pb-32 sm:space-y-40 sm:px-10 sm:pt-32">
-          {/* Notes — shown instead of a list of skills. Each shape grows with its post. */}
-          {glyphs.length > 0 && (
-            <section>
-              <Label>lately figured out</Label>
-              <ul className="mt-12 grid grid-cols-2 gap-x-8 gap-y-14 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
-                {glyphs.map((g) => (
-                  <li key={g.id}>
-                    <Link href={`/writing/${g.slug}`} className="group flex h-full flex-col justify-end">
-                      <Glyph id={g.id} minutes={g.minutes} scale={0.8} className="h-auto max-w-full" />
-                      <span className="mt-5 line-clamp-2 min-h-[3.25em] leading-relaxed text-paper transition-colors group-hover:text-acid">
-                        {g.title}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-
           {/* Timeline — the year is only printed when it changes. */}
           <section>
             <Label>timeline</Label>
@@ -72,11 +55,11 @@ export default async function AboutPage() {
                 return (
                   <li
                     key={`${t.year}-${t.title}`}
-                    className={`grid grid-cols-[6.5rem_minmax(0,1fr)] items-baseline gap-6 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-10 ${
+                    className={`grid items-baseline gap-4 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-10 ${
                       i === 0 ? "" : newYear ? "mt-16" : "mt-10"
                     }`}
                   >
-                    <span className="font-display text-6xl leading-[0.85] text-paper sm:text-8xl">
+                    <span className="font-display text-6xl leading-[0.85] text-paper empty:hidden sm:text-8xl sm:empty:block">
                       {newYear ? t.year : ""}
                     </span>
                     <span>
@@ -88,7 +71,9 @@ export default async function AboutPage() {
                         <span className="mt-1 block font-mono text-xs text-mute sm:text-sm">{t.detail}</span>
                       )}
                       {t.body && (
-                        <span className="mt-4 block max-w-xl text-base leading-loose text-soft">{t.body}</span>
+                        <span className="mt-4 block max-w-xl text-base leading-loose text-soft">
+                          <Prose text={t.body} />
+                        </span>
                       )}
                     </span>
                   </li>
@@ -119,10 +104,14 @@ export default async function AboutPage() {
             </p>
             <div className="mt-10 max-w-2xl space-y-6 text-lg leading-loose text-soft sm:mt-14 sm:text-xl sm:leading-loose">
               {a.closing.paragraphs.map((text) => (
-                <p key={text}>{text}</p>
+                <p key={text}>
+                  <Prose text={text} />
+                </p>
               ))}
             </div>
-            <p className="mt-16 max-w-2xl text-sm leading-relaxed text-mute">{a.closing.name}</p>
+            <p className="mt-16 max-w-2xl text-sm leading-relaxed text-mute">
+              <Prose text={a.closing.name} />
+            </p>
           </section>
         </div>
       </main>
