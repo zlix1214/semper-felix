@@ -92,11 +92,12 @@ body {
 /* The monster sits on the X; sized in em so it scales with the name. */
 .perch {
   position: absolute;
-  right: -0.06em;
-  /* Feet sit ~0.12em above the svg's bottom edge, and the cap top sits
-     ~0.03em below the line box: drop the svg so the feet land on the X. */
-  bottom: calc(100% - 0.15em);
-  width: 0.5em;
+  /* Centred over the X (about 0.36em wide). */
+  right: 0.03em;
+  /* The cap top sits ~0.035em below the line box, and the feet ~0.01em above
+     the svg's bottom edge: drop the svg so the feet land on the X. */
+  bottom: calc(100% - 0.045em);
+  width: 0.3em;
   pointer-events: none;
 }
 
@@ -115,19 +116,9 @@ body {
   animation: monster-blink 5.5s infinite;
 }
 
-.monster-tail {
-  transform-origin: 96px 94px;
-  animation: monster-tail 4.8s ease-in-out infinite;
-}
-
 @keyframes monster-blink {
   0%, 92%, 100% { transform: scaleY(1); }
   95% { transform: scaleY(0.08); }
-}
-
-@keyframes monster-tail {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(-9deg); }
 }
 
 .peek {
@@ -135,8 +126,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .monster-eye,
-  .monster-tail {
+  .monster-eye {
     animation: none;
   }
   .peek {

@@ -19,8 +19,8 @@ export default async function Image() {
         <div style={{ position: "absolute", left: 60, top: 366, fontSize: 280, lineHeight: 0.8, color: "#f2f2f2", fontFamily: "League Gothic", whiteSpace: "nowrap" }}>
           {site.name}
         </div>
-        <div style={{ position: "absolute", left: 1016, top: 230, display: "flex" }}>
-          <Monster animated={false} width={140} />
+        <div style={{ position: "absolute", left: 1017, top: 233, display: "flex" }}>
+          <Monster animated={false} width={83} />
         </div>
       </div>
     ),

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { formatDate } from "@/lib/format";
 import type { PostMeta, Work } from "@/lib/types";
+import { MONSTER_BOX, MonsterShapes } from "./Monster";
 import { Photo } from "./Photo";
 import { Prose } from "./Prose";
 
@@ -286,33 +287,8 @@ function Stage({
                 transition: `transform ${MOVE}s ${EASE}`,
               }}
             >
-              <g transform={`translate(${-92 * m} ${-79 * m}) scale(${m})`}>
-                <path d="M60 50 C56 34 64 20 80 14 C73 26 72 38 78 50Z" fill="var(--color-ink)" />
-                <g className="monster-tail">
-                  <path
-                    d="M96 94 C126 102 136 134 114 140 C96 144 94 122 110 122"
-                    stroke="var(--color-ink)"
-                    strokeWidth="11"
-                    fill="none"
-                    strokeLinecap="round"
-                  />
-                </g>
-                <circle cx="70" cy="78" r="30" fill="var(--color-ink)" />
-                <rect x="54" y="102" width="7" height="22" rx="3" fill="var(--color-ink)" />
-                <rect x="76" y="102" width="7" height="22" rx="3" fill="var(--color-ink)" />
-                <g className="monster-eye">
-                  <circle cx="62" cy="74" r="9" fill="var(--color-acid)" />
-                  <circle
-                    cx="62"
-                    cy="74"
-                    r="4"
-                    fill="var(--color-ink)"
-                    style={{
-                      transform: `translate(${look[0]}px, ${look[1]}px)`,
-                      transition: "transform .35s ease",
-                    }}
-                  />
-                </g>
+              <g transform={`translate(${-MONSTER_BOX.centerX * m} ${-MONSTER_BOX.centerY * m}) scale(${m})`}>
+                <MonsterShapes body="var(--color-ink)" hole="var(--color-acid)" look={look as [number, number]} />
               </g>
             </g>
           </g>
