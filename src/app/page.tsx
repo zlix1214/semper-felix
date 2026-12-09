@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Intro } from "@/components/Intro";
 import { Monster } from "@/components/Monster";
 import { PeekingMonster } from "@/components/PeekingMonster";
 import { Nav, Shell } from "@/components/Shell";
@@ -14,6 +15,7 @@ export default async function Home() {
 
   return (
     <Shell bar={false}>
+      <Intro />
       {/* First screen: empty sky on top, the name lying along the bottom
           as the ground, the monster sitting on the X. */}
       <section id="hero" className="relative flex h-dvh flex-col px-5 pt-6 sm:px-10 sm:pt-8">

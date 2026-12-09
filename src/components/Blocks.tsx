@@ -1,3 +1,4 @@
+import { sectionId, sectionLevel } from "@/lib/toc";
 import type { Block, ListItem, RichText } from "@/lib/types";
 
 function Rich({ parts }: { parts: RichText[] }) {
@@ -18,10 +19,20 @@ function Rich({ parts }: { parts: RichText[] }) {
   );
 }
 
-export function Blocks({ blocks }: { blocks: Block[] }) {
+/**
+ * A Notion page's content. Its section headings (the biggest size used at the
+ * top level) get ids (s-1, s-2…)
+ * so a contents list can link to them; `numbered` also sets a big number
+ * above each one.
+ */
+export function Blocks({ blocks, numbered = false }: { blocks: Block[]; numbered?: boolean }) {
+  const level = sectionLevel(blocks);
+  let n = 0;
   return (
-    <div className="article">
-      <BlockList blocks={blocks} />
+    <div className={numbered ? "article numbered" : "article"}>
+      {blocks.map((b, i) => (
+        <BlockView key={i} block={b} id={b.type === "heading" && b.level === level ? sectionId(++n) : undefined} />
+      ))}
     </div>
   );
 }
@@ -49,7 +60,7 @@ function BlockList({ blocks }: { blocks: Block[] }) {
   return blocks.map((b, i) => <BlockView key={i} block={b} />);
 }
 
-function BlockView({ block: b }: { block: Block }) {
+function BlockView({ block: b, id }: { block: Block; id?: string }) {
   switch (b.type) {
     case "paragraph":
       return (
@@ -62,7 +73,7 @@ function BlockView({ block: b }: { block: Block }) {
     case "heading": {
       const H = `h${b.level}` as const;
       return (
-        <H>
+        <H id={id}>
           <Rich parts={b.text} />
         </H>
       );

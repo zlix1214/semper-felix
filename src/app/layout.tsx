@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, League_Gothic, Noto_Serif_TC } from "next/font/google";
+import { INTRO_SCRIPT } from "@/components/Intro";
+import { MonsterLife } from "@/components/MonsterLife";
 import { DuotoneFilter } from "@/components/Photo";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -37,9 +39,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="zh-Hant"
       className={`${league.variable} ${mono.variable} ${serif.variable} antialiased`}
+      // The intro script and MonsterLife set attributes here before React takes over.
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
+      </head>
       <body>
         <DuotoneFilter />
+        <MonsterLife />
         {children}
       </body>
     </html>

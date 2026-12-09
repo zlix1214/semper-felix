@@ -5,10 +5,12 @@ import { Suspense } from "react";
 import { Blocks } from "@/components/Blocks";
 import { Glyph } from "@/components/Glyph";
 import { ReadingProgress } from "@/components/ReadingProgress";
+import { Toc } from "@/components/Toc";
 import { Pointer, Shell } from "@/components/Shell";
 import { formatDate } from "@/lib/format";
 import { getAllPosts, getPost } from "@/lib/posts";
 import { readingMinutes } from "@/lib/reading";
+import { sectionsOf, withoutTitleHeading } from "@/lib/toc";
 import type { PostMeta } from "@/lib/types";
 
 export async function generateStaticParams() {
@@ -35,6 +37,8 @@ async function Article({ params }: { params: PageProps<"/writing/[slug]">["param
   const newer = i > 0 ? all[i - 1] : null;
 
   const minutes = readingMinutes(post.blocks);
+  const blocks = withoutTitleHeading(post.blocks, post.title);
+  const sections = sectionsOf(blocks);
   const [year, ...monthDay] = formatDate(post.date).split(".");
 
   return (
@@ -79,6 +83,7 @@ async function Article({ params }: { params: PageProps<"/writing/[slug]">["param
               <dd className="mt-1 text-paper">約 {minutes} 分鐘</dd>
             </div>
           </dl>
+          <Toc sections={sections} className="pt-4" />
         </div>
       </aside>
 
@@ -89,7 +94,7 @@ async function Article({ params }: { params: PageProps<"/writing/[slug]">["param
             {post.title}
           </h1>
           <div className="mt-10 lg:mt-14">
-            <Blocks blocks={post.blocks} />
+            <Blocks blocks={blocks} />
           </div>
         </article>
 

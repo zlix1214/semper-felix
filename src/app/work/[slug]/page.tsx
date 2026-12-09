@@ -4,8 +4,10 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Blocks } from "@/components/Blocks";
 import { PostRows } from "@/components/PostRows";
+import { Toc } from "@/components/Toc";
 import { Label, Shell } from "@/components/Shell";
 import { getAllPosts } from "@/lib/posts";
+import { sectionsOf, withoutTitleHeading } from "@/lib/toc";
 import { getAllWorks, getWork } from "@/lib/work";
 
 export async function generateStaticParams() {
@@ -24,6 +26,8 @@ async function WorkDetail({ params }: { params: PageProps<"/work/[slug]">["param
   const work = await getWork(slug);
   if (!work) notFound();
   const devlog = (await getAllPosts()).filter((p) => p.tags.includes(work.slug));
+  const blocks = withoutTitleHeading(work.blocks, work.title);
+  const sections = sectionsOf(blocks);
 
   const meta: [string, React.ReactNode][] = [
     ["year", work.year],
@@ -70,8 +74,12 @@ async function WorkDetail({ params }: { params: PageProps<"/work/[slug]">["param
         />
       )}
 
-      <div className="mt-12 max-w-[46rem]">
-        <Blocks blocks={work.blocks} />
+      {/* Wide screens: the text, with its contents list held to the right. Phones: contents first. */}
+      <div className="mt-12 lg:grid lg:grid-cols-[minmax(0,46rem)_14rem] lg:gap-16 xl:gap-24">
+        <aside className="mb-12 lg:sticky lg:top-12 lg:order-2 lg:mb-0 lg:self-start">
+          <Toc sections={sections} />
+        </aside>
+        <Blocks blocks={blocks} numbered={sections.length > 1} />
       </div>
 
       {devlog.length > 0 && (

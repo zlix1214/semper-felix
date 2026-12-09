@@ -117,6 +117,56 @@ body::after {
   pointer-events: none;
 }
 
+/* ---------- First-visit intro (see Intro.tsx) ---------- */
+
+.intro {
+  display: none;
+}
+html[data-intro] .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  background: var(--color-ink);
+  pointer-events: none;
+  animation: intro-lift 0.5s ease 1.25s forwards;
+}
+.intro polygon {
+  fill: none;
+  stroke: var(--color-acid);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: intro-draw 1s cubic-bezier(0.6, 0, 0.3, 1) 0.15s forwards;
+}
+html[data-intro] .hero-name {
+  animation: intro-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 1.35s both;
+}
+html[data-intro] .hero-name .perch {
+  animation: intro-drop 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) 2s both;
+}
+html[data-intro] #hero > :not(h1) {
+  animation: intro-fade 0.6s ease 1.7s both;
+}
+
+@keyframes intro-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes intro-lift {
+  to { opacity: 0; visibility: hidden; }
+}
+@keyframes intro-rise {
+  from { transform: translateY(35%); opacity: 0; }
+}
+@keyframes intro-drop {
+  from { transform: translateY(-160%); opacity: 0; }
+}
+@keyframes intro-fade {
+  from { opacity: 0; }
+}
+
 /* ---------- Vertical Japanese tagline ---------- */
 
 .tategaki {
@@ -132,6 +182,33 @@ body::after {
   animation: monster-blink 5.5s infinite;
 }
 
+/* Pupils are moved by MonsterLife; this eases them. */
+.monster-pupil {
+  transition: transform 180ms ease-out;
+}
+
+/* Sleeping hours (set on <html> by MonsterLife): eyes close, a z floats up. */
+.monster-closed,
+.monster-z {
+  display: none;
+}
+html[data-sleep] .monster-open {
+  display: none;
+}
+html[data-sleep] .monster-closed {
+  display: inline;
+}
+html[data-sleep] .monster-z {
+  display: inline;
+  animation: monster-z 3.2s ease-in-out infinite;
+}
+
+@keyframes monster-z {
+  0% { opacity: 0; transform: translate(0, 6px); }
+  30%, 70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(6px, -8px); }
+}
+
 @keyframes monster-blink {
   0%, 92%, 100% { transform: scaleY(1); }
   95% { transform: scaleY(0.08); }
@@ -142,7 +219,8 @@ body::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .monster-eye {
+  .monster-eye,
+  html[data-sleep] .monster-z {
     animation: none;
   }
   .peek {
@@ -202,6 +280,31 @@ body::after {
   margin-top: 2.2em;
 }
 .article h2 { font-size: 1.5rem; }
+
+/* Headings a contents list jumps to: leave room above them. */
+.article [id] {
+  scroll-margin-top: 3rem;
+}
+
+/* Work pages: a big number over each section, like chapters in a print piece. */
+.article.numbered {
+  counter-reset: section;
+}
+.article.numbered > [id] {
+  counter-increment: section;
+  margin-top: 4.5rem;
+  font-size: 1.5rem;
+}
+.article.numbered > [id]::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 400;
+  line-height: 0.85;
+  color: var(--color-acid);
+}
 .article h3 { font-size: 1.25rem; }
 .article h4 { font-size: 1.0625rem; }
 

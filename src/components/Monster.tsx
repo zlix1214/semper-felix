@@ -15,39 +15,54 @@ const leg = (x: number) => `M${x} 100 h7 v24 h-15 a3 3 0 0 1 0 -6 h8 z`;
  * The shapes alone, for drawing the monster inside another SVG. Returns a plain
  * list of SVG elements (no wrapper), because the share-image renderer only
  * accepts built-in SVG elements inside an <svg>.
+ *
+ * Live monsters (`animated`) blink, have a pupil MonsterLife can move, and
+ * carry a closed eye and a "z" that show while the page is in its sleeping
+ * hours. Still ones (share images, icons) draw the open eye only.
  */
 export function MonsterShapes({
   body,
   hole,
   asleep = false,
   animated = true,
-  look = [0, 0],
 }: {
   body: string;
   hole: string;
+  /** Always asleep, whatever the time (the back cover). */
   asleep?: boolean;
   animated?: boolean;
-  /** Pupil offset, to make it look somewhere. */
-  look?: [number, number];
 }) {
-  return [
+  const closed = (key: string, className?: string) => (
+    <path
+      key={key}
+      className={className}
+      d="M52 75 Q61 83 70 75"
+      stroke={hole}
+      strokeWidth="4"
+      fill="none"
+      strokeLinecap="round"
+    />
+  );
+  const shapes = [
     <path key="horn" d="M60 50 C56 34 64 20 80 14 C73 26 72 38 78 50Z" fill={body} />,
     <circle key="body" cx="70" cy="78" r="30" fill={body} />,
     <path key="legs" d={`${leg(54)} ${leg(76)}`} fill={body} />,
-    asleep ? (
-      <path key="eye" d="M52 75 Q61 83 70 75" stroke={hole} strokeWidth="4" fill="none" strokeLinecap="round" />
-    ) : (
-      <g key="eye" className={animated ? "monster-eye" : undefined}>
-        <circle cx="62" cy="74" r="9" fill={hole} />
-        <circle
-          cx="62"
-          cy="74"
-          r="4"
-          fill={body}
-          style={{ transform: `translate(${look[0]}px, ${look[1]}px)`, transition: "transform .35s ease" }}
-        />
-      </g>
-    ),
+  ];
+  if (asleep) return [...shapes, closed("eye")];
+  return [
+    ...shapes,
+    <g key="eye" className={animated ? "monster-eye monster-open" : undefined}>
+      <circle className="monster-socket" cx="62" cy="74" r="9" fill={hole} />
+      <circle className={animated ? "monster-pupil" : undefined} cx="62" cy="74" r="4" fill={body} />
+    </g>,
+    ...(animated
+      ? [
+          closed("closed", "monster-closed"),
+          <text key="z" className="monster-z" x="90" y="34" fill={body} fontSize="16" fontWeight="700">
+            z
+          </text>,
+        ]
+      : []),
   ];
 }
 

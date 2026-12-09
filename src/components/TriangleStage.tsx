@@ -30,7 +30,6 @@ type Props = {
 
 const KEYS: Key[] = ["about", "write", "work"];
 const LABEL: Record<Key, string> = { about: "ABOUT", write: "WRITE", work: "WORK" };
-const LOOK: Record<Key, [number, number]> = { about: [0, -4], write: [-4, 3], work: [4, 3] };
 const LEAN: Record<Key, number> = { about: 0, write: -5, work: 5 };
 // Rotation that turns each edge to face up (used for "triangle goes to the top").
 const TO_TOP: Record<Key, number> = { about: 0, write: 120, work: -120 };
@@ -180,7 +179,6 @@ function Stage({
   };
 
   const m = (s * 0.22) / 112; // monster scale (its art is ~112 units wide)
-  const look = !active && hover ? LOOK[hover] : [0, 0];
   const lean = !active && hover ? LEAN[hover] : 0;
 
   // Once the triangle turns, a word may end up upside down: flip it so it always reads upright.
@@ -288,7 +286,7 @@ function Stage({
               }}
             >
               <g transform={`translate(${-MONSTER_BOX.centerX * m} ${-MONSTER_BOX.centerY * m}) scale(${m})`}>
-                <MonsterShapes body="var(--color-ink)" hole="var(--color-acid)" look={look as [number, number]} />
+                {MonsterShapes({ body: "var(--color-ink)", hole: "var(--color-acid)" })}
               </g>
             </g>
           </g>
