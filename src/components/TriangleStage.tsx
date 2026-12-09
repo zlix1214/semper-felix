@@ -72,9 +72,20 @@ export function TriangleStage({ posts, works, about }: Props) {
     history.replaceState(null, "", k ? `#${k}` : location.pathname);
   }, []);
 
-  // /#work (a shared link, or coming back) should land on the triangle, not on the cover.
+  // /#work (a shared link, or the triangle in an inner page's menu) lands on the
+  // triangle, opened at that edge; /#stage just lands on it. This also runs when
+  // the home page comes back into view after visiting another page.
   useEffect(() => {
-    if (KEYS.includes(window.location.hash.slice(1) as Key)) stageRef.current?.scrollIntoView();
+    // A frame later, so the page has settled (and the state change isn't part of mounting).
+    const id = requestAnimationFrame(() => {
+      const hash = window.location.hash.slice(1);
+      if (KEYS.includes(hash as Key)) {
+        setEntered(false);
+        setActive(hash as Key);
+      }
+      if (hash === "stage" || KEYS.includes(hash as Key)) stageRef.current?.scrollIntoView();
+    });
+    return () => cancelAnimationFrame(id);
   }, []);
 
   // Escape closes.

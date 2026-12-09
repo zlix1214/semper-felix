@@ -2,9 +2,35 @@ import Link from "next/link";
 import { nav, site, type NavKey } from "@/lib/site";
 import { Footer } from "./Footer";
 
-export function Nav({ active }: { active?: NavKey }) {
+/** Which edge of the home triangle each section is. */
+const EDGE: Record<NavKey, string> = { about: "about", writing: "write", work: "work" };
+
+/**
+ * The menu. Inner pages (`back`) also get a small triangle first: it goes back
+ * to the triangle on the home page, opened at the section you were in.
+ */
+export function Nav({ active, back = false }: { active?: NavKey; back?: boolean }) {
   return (
-    <nav className="flex gap-5 font-mono text-xs sm:text-sm" aria-label="主選單">
+    <nav className="flex items-center gap-3.5 font-mono text-xs sm:gap-5 sm:text-sm" aria-label="主選單">
+      {back && (
+        <Link
+          href={`/#${active ? EDGE[active] : "stage"}`}
+          className="link group text-acid"
+          aria-label="回到首頁的三角形"
+          title="回到三角形"
+        >
+          <svg viewBox="0 0 16 14" className="h-[0.8em] w-auto overflow-visible" aria-hidden="true">
+            <polygon
+              points="1,1 15,1 8,13"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinejoin="round"
+              className="transition-[fill] group-hover:fill-current"
+            />
+          </svg>
+        </Link>
+      )}
       {nav.map((item) => (
         <Link
           key={item.key}
@@ -22,11 +48,11 @@ export function Nav({ active }: { active?: NavKey }) {
 /** Small SEMPER FELIX logo + nav, at the top of every inner page. */
 export function TopBar({ active }: { active?: NavKey }) {
   return (
-    <header className="relative z-10 flex items-center justify-between gap-4 px-5 pt-5 sm:px-10 sm:pt-7">
+    <header className="relative z-10 flex items-center justify-between gap-3 px-5 pt-5 sm:px-10 sm:pt-7">
       <Link href="/" className="link font-display text-2xl leading-none text-paper sm:text-3xl">
         {site.name}
       </Link>
-      <Nav active={active} />
+      <Nav active={active} back />
     </header>
   );
 }
