@@ -21,14 +21,16 @@ export function Footer({
   return (
     <footer
       id="site-footer"
-      className={`@container relative -mt-px flex flex-col overflow-hidden bg-paper text-ink ${full ? "min-h-dvh" : ""}`}
+      style={{ background: "linear-gradient(var(--color-ink) 0 4px, var(--color-paper) 4px)" }}
+      className={`@container relative -mt-px flex flex-col overflow-hidden text-ink ${full ? "min-h-dvh" : ""}`}
     >
-      {/* Starts with a 2px straight edge, and the footer itself tucks 1px under
-          the page above (see style), so no light seam shows between them. */}
+      {/* The page above can end part-way through a pixel. So the footer tucks 1px
+          under it, its top 4px are painted ink (see style), and the triangle starts
+          with a 4px straight edge: no light seam can show between them. */}
       <div
         aria-hidden="true"
         className="shrink-0 bg-ink"
-        style={{ height: "8cqw", clipPath: "polygon(0 0, 100% 0, 100% 2px, 50% 100%, 0 2px)" }}
+        style={{ height: "8cqw", clipPath: "polygon(0 0, 100% 0, 100% 4px, 50% 100%, 0 4px)" }}
       />
 
       <div className="flex flex-wrap gap-x-16 gap-y-10 px-5 pt-8 sm:px-10 sm:pt-4 lg:gap-x-40">

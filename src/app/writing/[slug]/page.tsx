@@ -67,7 +67,8 @@ async function Article({ params }: { params: PageProps<"/writing/[slug]">["param
           <Link href="/writing" className="link font-mono text-sm text-mute">
             ← write
           </Link>
-          <div>
+          {/* The display face's capitals rise above its tight line box: leave room for them. */}
+          <div className="pt-4">
             <p className="font-display text-7xl leading-[0.85] text-acid">{monthDay.join(".")}</p>
             <p className="mt-2 font-mono text-sm text-mute">{year}</p>
           </div>

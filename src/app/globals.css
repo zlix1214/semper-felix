@@ -87,6 +87,13 @@ body::after {
 
 /* ---------- Hero name: SEMPER FELIX lying along the bottom ---------- */
 
+:root {
+  /* The desktop name's size. Normally the width decides it; on very wide,
+     short screens the height does, so the name plus the monster standing on
+     it (about 1.45em together) never reach the menu at the top. */
+  --hero-em: min(calc((100vw - 5rem) / 3.84), calc((100dvh - 9rem) / 1.45));
+}
+
 .hero-name {
   --pad: 1.25rem;
   font-family: var(--font-display);
@@ -100,8 +107,13 @@ body::after {
 @media (min-width: 640px) {
   .hero-name {
     --pad: 2.5rem;
-    /* Desktop: one line, "SEMPER FELIX" fills the width. */
-    font-size: calc((100vw - var(--pad) * 2) / var(--fit-desktop, 3.84));
+    /* Desktop: one line, "SEMPER FELIX" fills the width… */
+    font-size: var(--hero-em);
+  }
+  .hero-tagline {
+    /* Just left of the monster, which starts 0.595em in from the name's right
+       end. The name (3.84em wide) starts at the 2.5rem margin. */
+    right: calc(100vw - 2.5rem - var(--hero-em) * 3.245);
   }
 }
 
