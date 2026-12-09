@@ -5,7 +5,8 @@
  * same beginning instead of turning into a different one.
  */
 
-export type Cell = { points: string; fill: "acid" | "paper" | "line" };
+/** How a triangle is drawn: the first in green, the rest as solid or dashed outlines. */
+export type Cell = { points: string; line: "acid" | "solid" | "dashed" };
 export type GlyphShape = { cells: Cell[]; width: number; height: number };
 
 const ROWS = 3;
@@ -31,14 +32,14 @@ export function growGlyph(id: string, minutes: number): GlyphShape {
   const count = Math.min(16, 5 + minutes);
   const rnd = random(id);
   const taken = new Set<string>();
-  const order: { r: number; c: number; fill: Cell["fill"] }[] = [];
+  const order: { r: number; c: number; line: Cell["line"] }[] = [];
   let edge: [number, number][] = [[1, 100]];
 
   while (order.length < count) {
     const [r, c] = edge[Math.floor(rnd() * edge.length)];
     const tone = rnd();
     taken.add(`${r},${c}`);
-    order.push({ r, c, fill: order.length === 0 ? "acid" : tone < 0.7 ? "paper" : "line" });
+    order.push({ r, c, line: order.length === 0 ? "acid" : tone < 0.7 ? "solid" : "dashed" });
     const next: [number, number][] = [[r, c - 1], [r, c + 1], [pointsUp(r, c) ? r + 1 : r - 1, c]];
     edge = [...edge, ...next].filter(([y, x]) => y >= 0 && y < ROWS && !taken.has(`${y},${x}`));
   }
@@ -48,7 +49,7 @@ export function growGlyph(id: string, minutes: number): GlyphShape {
   const right = Math.max(...order.map((o) => o.c));
   const bottom = Math.max(...order.map((o) => o.r));
 
-  const cells = order.map(({ r, c, fill }) => {
+  const cells = order.map(({ r, c, line }) => {
     const x = (c - left) * HALF;
     const y = (r - top) * TALL;
     const corners = pointsUp(r, c)
@@ -56,11 +57,11 @@ export function growGlyph(id: string, minutes: number): GlyphShape {
       : [[x, y], [x + SIDE, y], [x + HALF, y + TALL]];
     const mx = x + HALF;
     const my = corners.reduce((sum, p) => sum + p[1], 0) / 3;
-    // Pulled in slightly, so the pieces read as cut paper laid side by side.
+    // Pulled in slightly, so each outline stands on its own instead of sharing edges.
     const points = corners
-      .map(([px, py]) => `${(mx + (px - mx) * 0.92).toFixed(1)},${(my + (py - my) * 0.92).toFixed(1)}`)
+      .map(([px, py]) => `${(mx + (px - mx) * 0.84).toFixed(1)},${(my + (py - my) * 0.84).toFixed(1)}`)
       .join(" ");
-    return { points, fill };
+    return { points, line };
   });
 
   return { cells, width: (right - left) * HALF + SIDE, height: (bottom - top + 1) * TALL };

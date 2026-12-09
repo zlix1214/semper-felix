@@ -1,6 +1,10 @@
 import { growGlyph } from "@/lib/glyph";
 
-/** An article's own triangle shape. Plain hex colors, so share images can draw it too. */
+/**
+ * An article's own triangle shape, drawn in thin lines like a technical drawing:
+ * dashed outlines read as hidden edges. Plain hex colors, so share images can
+ * draw it too.
+ */
 export function Glyph({
   id,
   minutes,
@@ -21,13 +25,15 @@ export function Glyph({
       className={className}
       aria-hidden="true"
     >
-      {cells.map((c, i) => (
+      {cells.map((cell, i) => (
         <polygon
           key={i}
-          points={c.points}
-          fill={c.fill === "acid" ? "#c6ff3d" : c.fill === "paper" ? "#f2f2f2" : "none"}
-          stroke={c.fill === "line" ? "#f2f2f2" : "none"}
-          strokeWidth={1.5}
+          points={cell.points}
+          fill="none"
+          stroke={cell.line === "acid" ? "#c6ff3d" : "#f2f2f2"}
+          strokeWidth={cell.line === "acid" ? 2.5 : 1.5}
+          strokeDasharray={cell.line === "dashed" ? "4 4" : undefined}
+          strokeLinejoin="round"
         />
       ))}
     </svg>
