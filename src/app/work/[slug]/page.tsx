@@ -74,8 +74,8 @@ async function WorkDetail({ params }: { params: PageProps<"/work/[slug]">["param
         />
       )}
 
-      {/* Wide screens: the text, with its contents list held to the right. Phones: contents first. */}
-      <div className="mt-12 lg:grid lg:grid-cols-[minmax(0,46rem)_14rem] lg:gap-16 xl:gap-24">
+      {/* Wide screens: the text and its contents list, centred as a pair. Phones: contents first. */}
+      <div className="mt-12 lg:grid lg:grid-cols-[minmax(0,46rem)_14rem] lg:justify-center lg:gap-16 xl:gap-24">
         <aside className="mb-12 lg:sticky lg:top-12 lg:order-2 lg:mb-0 lg:self-start">
           <Toc sections={sections} />
         </aside>

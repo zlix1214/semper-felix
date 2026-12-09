@@ -11,7 +11,7 @@ export default async function WritingPage() {
   return (
     <Shell active="writing">
       <div id="top">
-        <PageTitle note={`${posts.length} ${posts.length === 1 ? "post" : "posts"}`}>WRITE</PageTitle>
+        <PageTitle back="write" note={`${posts.length} ${posts.length === 1 ? "post" : "posts"}`}>WRITE</PageTitle>
       </div>
       <main className="px-5 pt-10 pb-32 sm:px-10">
         <WritingList posts={posts} />

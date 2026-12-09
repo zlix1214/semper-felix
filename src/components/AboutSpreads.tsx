@@ -1,4 +1,5 @@
 import { site } from "@/lib/site";
+import { BackToTriangle } from "./Shell";
 
 const a = site.about;
 
@@ -8,7 +9,10 @@ const a = site.about;
  */
 export function NameTitle() {
   return (
-    <div className="@container px-5 pt-12 sm:px-10 sm:pt-14">
+    <div className="@container px-5 pt-10 sm:px-10 sm:pt-14">
+      <p className="mb-4">
+        <BackToTriangle edge="about" />
+      </p>
       {/* "FELIX ZHENG" in League Gothic is 3.42em wide. One line, or two on phones.
           (cqw here is the width inside the side margins.) */}
       <h1 className="pointer-events-none font-display text-[min(calc(100cqw/3.46),62dvh)] leading-[0.82] whitespace-nowrap text-paper portrait:text-[calc(100cqw/1.8)]">

@@ -11,7 +11,7 @@ export default async function WorkPage() {
   const next = String(works.length + 1).padStart(2, "0");
   return (
     <Shell active="work" sleeper={false}>
-      <PageTitle>WORK</PageTitle>
+      <PageTitle back="work">WORK</PageTitle>
       <main className="space-y-16 px-5 pt-12 pb-32 sm:px-10">
         {works.map((w) => (
           <WorkCard key={w.slug} work={w} />
